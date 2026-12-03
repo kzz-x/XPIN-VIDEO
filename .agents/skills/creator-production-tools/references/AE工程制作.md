@@ -7,7 +7,7 @@
 ## 一、运行环境与桥接（MCP）接口避坑
 
 1. **环境基线**：跨平台适配 macOS / Windows 及非英文界面（如中文版 AE），实际宿主版本一律以 `app.version` 回读为准。
-2. **桥接连通防坑**（若通过本地 After Effects MCP 桥接操作，端口以本机实际配置为准，常见默认端口如 `7799`）：
+2. **桥接连通防坑**（若通过本地 After Effects MCP 桥接操作，端口以本机实际配置为准）：
    - 建议先启动 AE 并经活体检查（如 `check_setup`）确认畅通后再开其他 Adobe 宿主，防插件端口竞争。
    - `check_setup` 绿灯 **≠** ExtendScript 一定畅通；若反复出现 `Bad JSON from ExtendScript`，**立刻停止重试写入**，先检查 AE 弹窗或界面阻塞状态，绝不误判为「工程为空」。
    - `create_comp` 的 `bgColor` 必须传**数值数组**（如 `[0, 0, 0]`），传字符串数组会报类型错。
@@ -21,7 +21,7 @@
 ## 二、ExtendScript 编码规范与稳定寻址
 
 1. **严格 ES3 + UTF-8**：AE ExtendScript 仅支持 **ECMAScript 3**——严禁箭头函数、`let`/`const`、模板字符串、`Promise`、解构赋值或现代数组高阶语法。
-2. **全用内部 `matchName`（跨语言零失效）**：在中文或其他非英文界面 AE 中，**绝不按界面显示名查属性与效果**，必须一律用内部 `matchName` 或属性索引：
+2. **跨语言优先使用内部 `matchName`**：在中文或其他非英文界面 AE 中，**绝不按界面显示名查属性与效果**，必须一律用内部 `matchName` 或属性索引：
 
 | 常用对象 / 属性 | 必须使用的内部 `matchName` |
 |---|---|
