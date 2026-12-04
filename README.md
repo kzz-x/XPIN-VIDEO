@@ -2,6 +2,19 @@
 
 面向同事与 AI Agent 的中文视频制作手册与单入口 Skill。小事直达对应短卡不走重流程，复杂项目按阶段查齐规则。
 
+## 安装、使用与维护
+
+同事只安装「差点视频」一个 Skill（安装标识 `chadian-video`）：
+
+```bash
+npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
+```
+
+装好后直接用中文描述要做的事；若客户端未自动触发，在技能列表显式选择「差点视频」。五个中文目录供人浏览，对应模块仅按需查阅，不单独安装。旧版已安装的五个模块不会被本次更新自动卸载，如同时出现多个入口，选「差点视频」。
+
+每条规则只维护在一个地方：全局边界改 [AGENTS.md](./AGENTS.md)（构建时自动生成安装包内共通规则），专项操作改 `.agents/skills/` 对应卡片，路由表改 `scripts/中文调用表.json`，README 只做导航。案例和开发计划不自动升格为规则；更新后按 [维护与发布](./维护与发布.md) 运行 `node scripts/build-chadian-video.mjs` 完成同步与静态核对。
+
+
 ## 先选你现在要做什么
 
 | 任务 | 去哪里 | 先做什么 |
@@ -66,14 +79,3 @@
 | 录制／正式导出规格 | [录制与正式导出](./.agents/skills/creator-production-tools/references/录制与正式导出.md) |
 <!-- task-routes:end -->
 
-## 安装、使用与维护
-
-同事只安装「差点视频」一个 Skill（安装标识 `chadian-video`）：
-
-```bash
-npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
-```
-
-装好后直接用中文描述要做的事；若客户端未自动触发，在技能列表显式选择「差点视频」。五个中文目录供人浏览，对应模块仅按需查阅，不单独安装。旧版已安装的五个模块不会被本次更新自动卸载，如同时出现多个入口，选「差点视频」。
-
-每条规则只维护在一个地方：全局边界改 [AGENTS.md](./AGENTS.md)（构建时自动生成安装包内共通规则），专项操作改 `.agents/skills/` 对应卡片，路由表改 `scripts/中文调用表.json`，README 只做导航。案例和开发计划不自动升格为规则；更新后按 [维护与发布](./维护与发布.md) 运行 `node scripts/build-chadian-video.mjs` 完成同步与静态核对。
