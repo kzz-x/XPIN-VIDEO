@@ -5,15 +5,48 @@
 - 理清本轮范围、不能改的内容和停点。基于口播文稿新设计分镜或动效前，先读取全文与现有分镜；每句的括号镜头意图由创作者先给。裸稿先整理留空括号，不代填、不画分镜或生图，除非本次明确豁免。协作文稿默认只读。
 - 新视觉、新镜头先查可访问的已有资产与参考，再按导演流程做分阶段预演；已认可的模板、同类续作和局部修补走轻量路径。先读真实工程；独立副本、可回退、保护手调，只改请求范围。
 - 先让观众一眼看到主体和信息。口播定信息落点，不当动作开关；先路径后缓动，缓入缓出、主次有别、读字时稳定，不为每句起停。批量同类元素默认错峰；短标题和标签适合逐字快速亮出和退出（Flick In/Out），长句不逐字折腾，数字与单位同组。不默认一镜到底或一个机位。
-- 先交可编辑源和可播放预演，不自动做正式渲染、序列帧或录制。只看日志或静帧不算播放、听音、交互或输出验收。按授权做可行自查；区分已实测、未验与用户手测项。
+- **角标与 HUD**：普通动效不默认加四角角标、装饰标签或信息框；确需补充关键信息，最多左上角一处重要文字，可带简短动效。字幕和解释主体的画内标注不受此限。明确要求制作 HUD 时，按功能、信息层级和构图正常设计，不受位置与数量限制；仍不加无意义装饰。
+- **验收、授权与安全边界**：先交可编辑源和可播放预演，**默认不自动执行任何视频录制或渲染（包括正式导出、序列帧、Three.js 短录样片与 AE 模板自动短预览），仅获创作者明确授权才执行**；**未经明确授权，不使用桌面自动操控（Computer Use / 键鼠模拟）代替创作者操作软件，包括播放、点击验证和录屏**。只看日志或静帧不算播放、听音、交互或输出验收；按授权做可行自查，区分已实测、未验与用户手测项。**已登录不等于已授权**：公开、推送、删改原工程、新增扣费或扩大共享均须单独确认；不把「继续修改」当阶段通过，不把交付批准扩为发布或删除授权。异步任务超时或异常先只读回读真实状态，不盲目重发；回退前列清真实可恢复版本，未验证恢复点时先请创作者备份。
 - 当前明确要求优先，其次采纳该项目已确认的母版与约束，再执行现行专项规则。旧 SOP、候选、样片和开发计划只供参考；遇到现行冲突，以较新的明确批准且适用范围相同的规则为准，不自行猜测或扩大授权。
 
 ## 只读命中的任务入口
 
-- 写导演提示词、排分镜、接镜头：[creator-director](./.agents/skills/creator-director/SKILL.md)
-- 定视觉方向、查参考风格：[creator-visual-style](./.agents/skills/creator-visual-style/SKILL.md)
-- 做新闻标注、图表、封面或转场：[creator-specialized-craft](./.agents/skills/creator-specialized-craft/SKILL.md)
-- 找真实素材、截长视频、生成可控片段：[creator-assets-and-ai-gen](./.agents/skills/creator-assets-and-ai-gen/SKILL.md)
-- 进 Three.js、HTML、AE、Blender 或做拼贴交付：[creator-production-tools](./.agents/skills/creator-production-tools/SKILL.md)
+按这轮要交的东西分流，不只看关键词。只写提示词或分镜、查资料、做局部返修，各自在当前任务停；除非明确要设计或制作新的镜头，不重跑导演流程。仅涉及一个宿主或上一镜的局部修正时，不读全套规则。
 
-一个简单请求只读取当前用得到的卡。动效交付时按需直达[可编辑动画](./.agents/skills/creator-production-tools/references/动画时间轴与关键帧.md)、[输出规格](./.agents/skills/creator-production-tools/references/录制与正式导出.md)；涉及画布操作读[轻控件](./.agents/skills/creator-director/references/模板复用与差点控件.md)。
+<!-- task-routes:start -->
+| 想做什么 | 先看 |
+| --- | --- |
+| 只改标题、参数、位置或已有一处 | [局部修改](./.agents/skills/creator-director/references/局部修改与效果融合.md) |
+| 融合两个效果、从 B 抽功能到 A | [效果融合](./.agents/skills/creator-director/references/局部修改与效果融合.md) |
+| 差点导演／只写导演提示词／规划 AI 动效流程 | [导演任务卡（只交方案或提示词）](./.agents/skills/creator-director/references/导演任务卡与动效流程.md) |
+| 差点分镜／接镜头 | [分镜与镜头衔接](./.agents/skills/creator-director/references/分镜与镜头衔接.md) |
+| 续做多镜／换人交接 | [项目续做与交接](./.agents/skills/creator-director/references/项目续做与交接.md) |
+| 差点复刻／按参考还原画面、场景或运镜 | [高保真复刻与模板化](./.agents/skills/creator-director/references/高保真复刻与模板化.md) |
+| 差点控件／点选、滑块、多选 | [差点控件快速接入](./.agents/skills/creator-director/references/差点控件快速接入.md) |
+| 构图不好看／画面诊断／横转竖重排 | [构图与画面诊断](./.agents/skills/creator-director/references/构图与画面诊断.md) |
+| 审片／交付前验收／防呆红线 | [审片与验收](./.agents/skills/creator-director/references/审片与验收.md) |
+| 差点风格／找视觉语言 | [视觉风格](./.agents/skills/creator-visual-style/模块入口.md) |
+| 点名旧风格 000–017 或 A00 | [旧风格编号速查](./.agents/skills/creator-visual-style/references/旧风格编号速查.md) |
+| 差点硬件解构／ROG 工业实验室 | [精密工业与性能可视化](./.agents/skills/creator-visual-style/references/精密工业与性能可视化.md) |
+| 视觉技法／物理材质／柔性玻璃／空间动效反查 | [视觉技法与物理材质参考（T01–T12）](./.agents/skills/creator-visual-style/references/视觉技法与物理材质参考.md) |
+| 差点封面 | [封面底图](./.agents/skills/creator-specialized-craft/references/封面底图.md) |
+| 差点图表 | [图表与数据口径](./.agents/skills/creator-specialized-craft/references/图表与数据口径.md) |
+| 差点标注／证据翻译 | [证据标注与翻译](./.agents/skills/creator-specialized-craft/references/证据标注与翻译.md) |
+| 包装／转场 | [包装与转场](./.agents/skills/creator-specialized-craft/references/包装与转场.md) |
+| 差点素材／截发布会视频 | [素材检索与视频截段](./.agents/skills/creator-assets-and-ai-gen/references/素材检索与视频截段.md) |
+| 开源图标／组件／3D 与材质资产库 | [开源素材与组件选择](./.agents/skills/creator-assets-and-ai-gen/references/开源素材与组件选择.md) |
+| 差点片段／生成可剪辑的视频片段 | [视频锚点（读第二区）](./.agents/skills/creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md) |
+| 差点元素／生成后期要用的独立素材 | [独立元素（读第一区）](./.agents/skills/creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md) |
+| 差点动效／制作一个新镜头 | [新镜头制作（按当前阶段推进）](./.agents/skills/creator-director/references/新镜头完整制作流程.md) |
+| 差点动画／只改已有曲线、节奏或关键帧 | [动画时间轴与关键帧](./.agents/skills/creator-production-tools/references/动画时间轴与关键帧.md) |
+| 工程制作／制作方式待选 | [工程制作与交付](./.agents/skills/creator-production-tools/模块入口.md) |
+| 差点 Three.js／HTML 动效工程 | [Three.js 与 HTML 工程](./.agents/skills/creator-production-tools/references/ThreeJS与HTML工程.md) |
+| 差点 Blender／三维工程 | [Blender 工程制作](./.agents/skills/creator-production-tools/references/Blender工程制作.md) |
+| 差点 AE／AE 工程 | [AE工程制作](./.agents/skills/creator-production-tools/references/AE工程制作.md) |
+| 纸片拼贴／Collage／PNG 分层 | [纸片拼贴与分层](./.agents/skills/creator-production-tools/references/纸片拼贴与分层.md) |
+| 跨工具交接／Blender 导 AE／本地软件 MCP 桥接 | [跨工具交接](./.agents/skills/creator-production-tools/references/跨工具交接.md) |
+| 剪辑／对口播／字幕与成片交接 | [剪辑口播与成片交接](./.agents/skills/creator-production-tools/references/剪辑口播与成片交接.md) |
+| 录制／正式导出规格 | [录制与正式导出](./.agents/skills/creator-production-tools/references/录制与正式导出.md) |
+<!-- task-routes:end -->
+
+一个简单请求只读取当前用得到的卡。动效交付时按需直达[可编辑动画](./.agents/skills/creator-production-tools/references/动画时间轴与关键帧.md)、[输出规格](./.agents/skills/creator-production-tools/references/录制与正式导出.md)；涉及画布轻编辑直达[差点控件快速接入](./.agents/skills/creator-director/references/差点控件快速接入.md)，深入移植与完整细则再看[模板复用与差点控件](./.agents/skills/creator-director/references/模板复用与差点控件.md)。

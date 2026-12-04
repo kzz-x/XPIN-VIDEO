@@ -1,0 +1,4 @@
+interface:
+  display_name: "差点视频"
+  short_description: "用中文直达导演、分镜、复刻、控件、审片、视觉、素材与后期工程规范"
+  default_prompt: "差点视频，按当前工程的任务选对应规范。"

@@ -1,0 +1,157 @@
+[
+  [
+    "只改标题、参数、位置或已有一处",
+    "局部修改",
+    "creator-director/references/局部修改与效果融合.md"
+  ],
+  [
+    "融合两个效果、从 B 抽功能到 A",
+    "效果融合",
+    "creator-director/references/局部修改与效果融合.md"
+  ],
+  [
+    "差点导演／只写导演提示词／规划 AI 动效流程",
+    "导演任务卡（只交方案或提示词）",
+    "creator-director/references/导演任务卡与动效流程.md"
+  ],
+  [
+    "差点分镜／接镜头",
+    "分镜与镜头衔接",
+    "creator-director/references/分镜与镜头衔接.md"
+  ],
+  [
+    "续做多镜／换人交接",
+    "项目续做与交接",
+    "creator-director/references/项目续做与交接.md"
+  ],
+  [
+    "差点复刻／按参考还原画面、场景或运镜",
+    "高保真复刻与模板化",
+    "creator-director/references/高保真复刻与模板化.md"
+  ],
+  [
+    "差点控件／点选、滑块、多选",
+    "差点控件快速接入",
+    "creator-director/references/差点控件快速接入.md"
+  ],
+  [
+    "构图不好看／画面诊断／横转竖重排",
+    "构图与画面诊断",
+    "creator-director/references/构图与画面诊断.md"
+  ],
+  [
+    "审片／交付前验收／防呆红线",
+    "审片与验收",
+    "creator-director/references/审片与验收.md"
+  ],
+  [
+    "差点风格／找视觉语言",
+    "视觉风格",
+    "creator-visual-style/模块入口.md"
+  ],
+  [
+    "点名旧风格 000–017 或 A00",
+    "旧风格编号速查",
+    "creator-visual-style/references/旧风格编号速查.md"
+  ],
+  [
+    "差点硬件解构／ROG 工业实验室",
+    "精密工业与性能可视化",
+    "creator-visual-style/references/精密工业与性能可视化.md"
+  ],
+  [
+    "视觉技法／物理材质／柔性玻璃／空间动效反查",
+    "视觉技法与物理材质参考（T01–T12）",
+    "creator-visual-style/references/视觉技法与物理材质参考.md"
+  ],
+  [
+    "差点封面",
+    "封面底图",
+    "creator-specialized-craft/references/封面底图.md"
+  ],
+  [
+    "差点图表",
+    "图表与数据口径",
+    "creator-specialized-craft/references/图表与数据口径.md"
+  ],
+  [
+    "差点标注／证据翻译",
+    "证据标注与翻译",
+    "creator-specialized-craft/references/证据标注与翻译.md"
+  ],
+  [
+    "包装／转场",
+    "包装与转场",
+    "creator-specialized-craft/references/包装与转场.md"
+  ],
+  [
+    "差点素材／截发布会视频",
+    "素材检索与视频截段",
+    "creator-assets-and-ai-gen/references/素材检索与视频截段.md"
+  ],
+  [
+    "开源图标／组件／3D 与材质资产库",
+    "开源素材与组件选择",
+    "creator-assets-and-ai-gen/references/开源素材与组件选择.md"
+  ],
+  [
+    "差点片段／生成可剪辑的视频片段",
+    "视频锚点（读第二区）",
+    "creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md"
+  ],
+  [
+    "差点元素／生成后期要用的独立素材",
+    "独立元素（读第一区）",
+    "creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md"
+  ],
+  [
+    "差点动效／制作一个新镜头",
+    "新镜头制作（按当前阶段推进）",
+    "creator-director/references/新镜头完整制作流程.md"
+  ],
+  [
+    "差点动画／只改已有曲线、节奏或关键帧",
+    "动画时间轴与关键帧",
+    "creator-production-tools/references/动画时间轴与关键帧.md"
+  ],
+  [
+    "工程制作／制作方式待选",
+    "工程制作与交付",
+    "creator-production-tools/模块入口.md"
+  ],
+  [
+    "差点 Three.js／HTML 动效工程",
+    "Three.js 与 HTML 工程",
+    "creator-production-tools/references/ThreeJS与HTML工程.md"
+  ],
+  [
+    "差点 Blender／三维工程",
+    "Blender 工程制作",
+    "creator-production-tools/references/Blender工程制作.md"
+  ],
+  [
+    "差点 AE／AE 工程",
+    "AE工程制作",
+    "creator-production-tools/references/AE工程制作.md"
+  ],
+  [
+    "纸片拼贴／Collage／PNG 分层",
+    "纸片拼贴与分层",
+    "creator-production-tools/references/纸片拼贴与分层.md"
+  ],
+  [
+    "跨工具交接／Blender 导 AE／本地软件 MCP 桥接",
+    "跨工具交接",
+    "creator-production-tools/references/跨工具交接.md"
+  ],
+  [
+    "剪辑／对口播／字幕与成片交接",
+    "剪辑口播与成片交接",
+    "creator-production-tools/references/剪辑口播与成片交接.md"
+  ],
+  [
+    "录制／正式导出规格",
+    "录制与正式导出",
+    "creator-production-tools/references/录制与正式导出.md"
+  ]
+]

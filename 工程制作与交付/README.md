@@ -1,6 +1,6 @@
 # 工程制作与交付
 
-[返回总目录](../README.md) · [查看本模块完整规范](../.agents/skills/creator-production-tools/SKILL.md)
+[返回总目录](../README.md) · [查看本模块完整规范](../.agents/skills/creator-production-tools/模块入口.md)
 
 按手上的任务选一项，不用先读完整套手册。
 

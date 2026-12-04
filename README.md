@@ -1,28 +1,79 @@
 # 差点视频 AI 工作流手册
 
-> 2026-12-03 · 中文发布版。
+面向同事与 AI Agent 的中文视频制作手册与单入口 Skill。小事直达对应短卡不走重流程，复杂项目按阶段查齐规则。
 
 ## 先选你现在要做什么
 
 | 任务 | 去哪里 | 先做什么 |
 | --- | --- | --- |
-| 写导演提示词、排分镜、接镜头 | [导演与分镜](./导演与分镜/README.md) | 先看文稿和作者镜头标注，再定画面；旧镜局部返修走轻量路径。 |
-| 定视觉方向、查参考风格 | [视觉风格](./视觉风格/README.md) | 按内容选视觉语言；认可母版优先，不把案例当全局默认。 |
-| 做新闻标注、图表、封面或转场 | [专项画面技法](./专项画面技法/README.md) | 选专项卡，不把它们全加到每个镜头。 |
-| 找真实素材、截长视频、生成可控片段 | [素材检索与 AI 生成](./素材检索与AI生成/README.md) | 事实、视觉参考和待入工程素材分开。 |
-| 进 Three.js、HTML、AE、Blender 或做拼贴交付 | [工程制作与交付](./工程制作与交付/README.md) | 选对应工具卡，核对能否重开、编辑和输出。 |
+| 写导演提示词、排分镜、复刻、控件、审片 | [导演与分镜](./导演与分镜/README.md) | 先看文稿和作者镜头标注，再定画面；旧镜局部返修走轻量路径。 |
+| 定视觉方向、查参考风格或旧编号 | [视觉风格](./视觉风格/README.md) | 按内容选视觉语言；认可母版优先，不把案例当全局默认。 |
+| 做新闻标注、图表、封面或包装转场 | [专项画面技法](./专项画面技法/README.md) | 选专项卡，不把它们全加到每个镜头。 |
+| 找真实素材、开源图标组件、截长视频、生成可控片段 | [素材检索与 AI 生成](./素材检索与AI生成/README.md) | 事实、视觉参考和待入工程素材分开。 |
+| 进 Three.js、HTML、AE、Blender、拼贴、剪辑或导出交付 | [工程制作与交付](./工程制作与交付/README.md) | 选对应工具卡，核对能否重开、编辑和输出。 |
+
+## 小事 vs 复杂项目：输入、步骤与交付
+
+| 任务体量 | 你给什么输入 | 怎么走 | 停在哪与交什么 |
+| --- | --- | --- | --- |
+| **小任务 / 局部修改**（改字、调曲线、加控件、查素材、只写提示词） | 现有工程版本或单段文案 + 具体改动点 / 不动项 | 直达下方对应单卡，**不重跑导演或全流程** | 交改好的独立副本、提示词或定位链接即停 |
+| **复杂新镜头 / 全片制作** | 最新全文与作者逐句括号意图 + 画幅/目标/参考 | 先读[新镜头完整制作流程](./.agents/skills/creator-director/references/新镜头完整制作流程.md)，按阶段推进并过停点 | 按阶段交简版分镜 → 关键图 → 实渲静帧 → 可编辑预演与[审片验收](./.agents/skills/creator-director/references/审片与验收.md) |
 
 ## 常用直达
 
 - [剪辑口播与成片交接](./.agents/skills/creator-production-tools/references/剪辑口播与成片交接.md)
-- [差点控件：画布轻编辑、Blender 式视图和 0 键](./.agents/skills/creator-director/references/模板复用与差点控件.md)
+- [差点控件快速接入](./.agents/skills/creator-director/references/差点控件快速接入.md)（完整多选、快捷键与复用细则见[模板复用与差点控件](./.agents/skills/creator-director/references/模板复用与差点控件.md)）
 - [差点动画：可编辑时间轴、稀疏关键帧和段间曲线](./.agents/skills/creator-production-tools/references/动画时间轴与关键帧.md)
 - [导出质量与四档规格](./.agents/skills/creator-production-tools/references/录制与正式导出.md)
 - [Three.js：离线 HTML、录制入口、抗锯齿和景深](./.agents/skills/creator-production-tools/references/ThreeJS与HTML工程.md)
-- [旧版视觉技巧库（历史案例，只在需要时查）](https://github.com/kzz-x/XPIN-VIDEO/blob/cb202e701a3240eb08e0767d2de8de38aec87a52/VISUAL-TECHNIQUES.md)
+- [视觉技法与物理材质参考（T01–T12，按需反查）](./.agents/skills/creator-visual-style/references/视觉技法与物理材质参考.md)
 
-## 怎么用和怎么更新
+## 中文调用对照
 
-同事从仓库首页的五个中文目录按任务查阅。目录只做索引，规则正文仍只有一份。Agent 从 [AGENTS.md](./AGENTS.md) 只读命中的 Skill 和卡片。仓库里的目录是组织结构，不承诺每种 Agent 都会自动识别；没有自动发现时，明确让它读取入口和对应卡片。若宿主支持安装 Skill，按该宿主当前项目的目录约定接入。
+<!-- task-routes:start -->
+| 想做什么 | 先看 |
+| --- | --- |
+| 只改标题、参数、位置或已有一处 | [局部修改](./.agents/skills/creator-director/references/局部修改与效果融合.md) |
+| 融合两个效果、从 B 抽功能到 A | [效果融合](./.agents/skills/creator-director/references/局部修改与效果融合.md) |
+| 差点导演／只写导演提示词／规划 AI 动效流程 | [导演任务卡（只交方案或提示词）](./.agents/skills/creator-director/references/导演任务卡与动效流程.md) |
+| 差点分镜／接镜头 | [分镜与镜头衔接](./.agents/skills/creator-director/references/分镜与镜头衔接.md) |
+| 续做多镜／换人交接 | [项目续做与交接](./.agents/skills/creator-director/references/项目续做与交接.md) |
+| 差点复刻／按参考还原画面、场景或运镜 | [高保真复刻与模板化](./.agents/skills/creator-director/references/高保真复刻与模板化.md) |
+| 差点控件／点选、滑块、多选 | [差点控件快速接入](./.agents/skills/creator-director/references/差点控件快速接入.md) |
+| 构图不好看／画面诊断／横转竖重排 | [构图与画面诊断](./.agents/skills/creator-director/references/构图与画面诊断.md) |
+| 审片／交付前验收／防呆红线 | [审片与验收](./.agents/skills/creator-director/references/审片与验收.md) |
+| 差点风格／找视觉语言 | [视觉风格](./.agents/skills/creator-visual-style/模块入口.md) |
+| 点名旧风格 000–017 或 A00 | [旧风格编号速查](./.agents/skills/creator-visual-style/references/旧风格编号速查.md) |
+| 差点硬件解构／ROG 工业实验室 | [精密工业与性能可视化](./.agents/skills/creator-visual-style/references/精密工业与性能可视化.md) |
+| 视觉技法／物理材质／柔性玻璃／空间动效反查 | [视觉技法与物理材质参考（T01–T12）](./.agents/skills/creator-visual-style/references/视觉技法与物理材质参考.md) |
+| 差点封面 | [封面底图](./.agents/skills/creator-specialized-craft/references/封面底图.md) |
+| 差点图表 | [图表与数据口径](./.agents/skills/creator-specialized-craft/references/图表与数据口径.md) |
+| 差点标注／证据翻译 | [证据标注与翻译](./.agents/skills/creator-specialized-craft/references/证据标注与翻译.md) |
+| 包装／转场 | [包装与转场](./.agents/skills/creator-specialized-craft/references/包装与转场.md) |
+| 差点素材／截发布会视频 | [素材检索与视频截段](./.agents/skills/creator-assets-and-ai-gen/references/素材检索与视频截段.md) |
+| 开源图标／组件／3D 与材质资产库 | [开源素材与组件选择](./.agents/skills/creator-assets-and-ai-gen/references/开源素材与组件选择.md) |
+| 差点片段／生成可剪辑的视频片段 | [视频锚点（读第二区）](./.agents/skills/creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md) |
+| 差点元素／生成后期要用的独立素材 | [独立元素（读第一区）](./.agents/skills/creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md) |
+| 差点动效／制作一个新镜头 | [新镜头制作（按当前阶段推进）](./.agents/skills/creator-director/references/新镜头完整制作流程.md) |
+| 差点动画／只改已有曲线、节奏或关键帧 | [动画时间轴与关键帧](./.agents/skills/creator-production-tools/references/动画时间轴与关键帧.md) |
+| 工程制作／制作方式待选 | [工程制作与交付](./.agents/skills/creator-production-tools/模块入口.md) |
+| 差点 Three.js／HTML 动效工程 | [Three.js 与 HTML 工程](./.agents/skills/creator-production-tools/references/ThreeJS与HTML工程.md) |
+| 差点 Blender／三维工程 | [Blender 工程制作](./.agents/skills/creator-production-tools/references/Blender工程制作.md) |
+| 差点 AE／AE 工程 | [AE工程制作](./.agents/skills/creator-production-tools/references/AE工程制作.md) |
+| 纸片拼贴／Collage／PNG 分层 | [纸片拼贴与分层](./.agents/skills/creator-production-tools/references/纸片拼贴与分层.md) |
+| 跨工具交接／Blender 导 AE／本地软件 MCP 桥接 | [跨工具交接](./.agents/skills/creator-production-tools/references/跨工具交接.md) |
+| 剪辑／对口播／字幕与成片交接 | [剪辑口播与成片交接](./.agents/skills/creator-production-tools/references/剪辑口播与成片交接.md) |
+| 录制／正式导出规格 | [录制与正式导出](./.agents/skills/creator-production-tools/references/录制与正式导出.md) |
+<!-- task-routes:end -->
 
-每条规则只维护在一个地方：全局工作边界改 AGENTS，专项操作改对应卡片，README 只维护导航。案例和计划不自动升格为规则。按 [维护规则](./维护与发布.md) 提交差异，历史用 Git 查，不把旧版本拷回日常导航。
+## 安装、使用与维护
+
+同事只安装「差点视频」一个 Skill（安装标识 `chadian-video`）：
+
+```bash
+npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
+```
+
+装好后直接用中文描述要做的事；若客户端未自动触发，在技能列表显式选择「差点视频」。五个中文目录供人浏览，对应模块仅按需查阅，不单独安装。旧版已安装的五个模块不会被本次更新自动卸载，如同时出现多个入口，选「差点视频」。
+
+每条规则只维护在一个地方：全局边界改 [AGENTS.md](./AGENTS.md)（构建时自动生成安装包内共通规则），专项操作改 `.agents/skills/` 对应卡片，路由表改 `scripts/中文调用表.json`，README 只做导航。案例和开发计划不自动升格为规则；更新后按 [维护与发布](./维护与发布.md) 运行 `node scripts/build-chadian-video.mjs` 完成同步与静态核对。
