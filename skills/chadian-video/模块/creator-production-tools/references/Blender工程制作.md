@@ -18,8 +18,9 @@
 4. **安全备份与无头模式**：
    - 写入前备份当前未保存状态且不改变活动路径：
      `bpy.ops.wm.save_as_mainfile(filepath=<副本路径>, copy=True)`
-   - 无头命令行验证命令：
-     `blender --background --factory-startup --python-exit-code 1`
+   - 无头命令行只读检查模板（先替换为本机真实文件）：
+     `blender --background --factory-startup "<目标工程.blend 的绝对路径>" --python-exit-code 1 --python "<只读检查脚本.py 的绝对路径>"`
+     两个路径均为占位，本仓库不内置检查脚本。实际脚本须只读核对打开的工程路径、预期场景/摄影机与必要依赖，输出检查结论，检查失败时抛出异常；不自动保存或渲染。缺少目标工程或检查脚本时只报告「未验收」，不以空启动替代。`--python-exit-code 1` 只规定命令行脚本异常时的退出码，参数本身不做验证；退出码 `0` 仅说明已执行的检查未报错，不代表画面与播放验收通过。
    - 无头模式优先以 **Cycles CPU 渲染** + 保存 `.blend` + 输出 JSON 审计 + 第二个后台进程重开核验为稳态基线；**未经本机实测验证的无头 GPU 渲染不作支持承诺。**
 
 ---

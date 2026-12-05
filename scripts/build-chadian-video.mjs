@@ -1,152 +1,206 @@
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {markdownLinks} from "./lib/markdown-links.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const source = path.join(root, ".agents", "skills");
-const target = path.join(root, "skills", "chadian-video");
-const modules = [
-  "creator-director",
-  "creator-visual-style",
-  "creator-specialized-craft",
-  "creator-assets-and-ai-gen",
-  "creator-production-tools",
-];
-
-const read = file => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-const write = (file, text) => {
-  fs.mkdirSync(path.dirname(file), {recursive: true});
-  fs.writeFileSync(file, text.replace(/\r\n/g, "\n"), "utf8");
+const root = fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
+const bundle = "skills/chadian-video";
+const generated = bundle + "/模块/";
+const modules = ["creator-director", "creator-visual-style", "creator-specialized-craft", "creator-assets-and-ai-gen", "creator-production-tools"];
+const excluded = new Set([".git", "node_modules"]);
+const absolute = rel => path.join(root, ...rel.split("/"));
+const text = (files, file) => {
+  if (!files.has(file)) throw Error("Missing required file: " + file);
+  return files.get(file).toString("utf8").replace(/\r\n/g, "\n");
 };
 
-// 1. 同步五大模块源卡到安装包镜像（统一 LF，确保源卡与镜像字节一致）
-for (const name of modules) {
-  const src = path.join(source, name);
-  const dst = path.join(target, "模块", name);
-  const entrySrc = path.join(src, "模块入口.md");
-  const entryBody = read(entrySrc);
-  write(entrySrc, entryBody);
-  write(path.join(dst, "模块入口.md"), entryBody);
-  for (const item of fs.readdirSync(path.join(src, "references"), {withFileTypes: true})) {
-    if (!item.isFile() || !item.name.endsWith(".md")) {
-      throw Error("Review new resource type before bundling: " + item.name);
-    }
-    const refSrc = path.join(src, "references", item.name);
-    const refBody = read(refSrc);
-    write(refSrc, refBody);
-    write(path.join(dst, "references", item.name), refBody);
-  }
-}
-
-// 2. 用单一中文调用表同步 README / AGENTS / SKILL.md
-const routes = JSON.parse(read(path.join(root, "scripts", "中文调用表.json")));
-const destinations = [
-  [path.join(root, "AGENTS.md"), "./.agents/skills/"],
-  [path.join(root, "README.md"), "./.agents/skills/"],
-  [path.join(target, "SKILL.md"), "./模块/"],
-];
-for (const [file, prefix] of destinations) {
-  const rows = routes.map(([task, label, dest]) => {
-    const normalized = dest.replace(/(^|\/)入口\.md$/, "$1模块入口.md");
-    return "| " + task + " | [" + label + "](" + prefix + normalized + ") |";
-  });
-  const marker = /<!-- task-routes:start -->[\s\S]*?<!-- task-routes:end -->/;
-  const prior = read(file);
-  if (!marker.test(prior)) throw Error("Missing task routes markers: " + file);
-  write(
-    file,
-    prior.replace(
-      marker,
-      ["<!-- task-routes:start -->", "| 想做什么 | 先看 |", "| --- | --- |", ...rows, "<!-- task-routes:end -->"].join("\n")
-    )
-  );
-}
-
-// 3. 从 AGENTS.md 生成安装包内共通规则.md，并修正顶层标题
-const commonRaw = read(path.join(root, "AGENTS.md")).split("\n## 只读命中的任务入口")[0];
-const commonFixed = commonRaw.replace(/^# 差点视频 Agent 入口(?=\n|$)/, "# 差点视频共通规则");
-if (!commonFixed.startsWith("# 差点视频共通规则")) {
-  throw Error("Failed to rewrite common rules H1 heading");
-}
-write(path.join(target, "共通规则.md"), commonFixed.trimEnd() + "\n");
-
-function* walk(dir) {
-  for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
-    const f = path.join(dir, e.name);
-    if (e.isDirectory()) yield* walk(f);
-    else yield f;
-  }
-}
-
-// 4. 校验安装包内相对链接、越界引用、唯一安装入口与模块清单完整性
-let nc = 0, nl = 0;
-const bundleFiles = [...walk(target)].filter(f => f.endsWith(".md"));
-const adj = new Map();
-for (const file of bundleFiles) {
-  nc++;
-  const body = read(file);
-  if (file.startsWith(path.join(target, "模块") + path.sep) && /\bAGENTS\.md\b/.test(body)) {
-    throw Error("Out-of-bundle AGENTS.md mention inside module card: " + path.relative(root, file));
-  }
-  const neighbors = [];
-  for (const m of body.matchAll(/\]\(<?([^<>()\s]+)>?\)/g)) {
-    const url = m[1];
-    if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(url)) continue;
-    const resolved = path.resolve(path.dirname(file), decodeURIComponent(url.split(/[?#]/)[0]));
-    if (!resolved.startsWith(target + path.sep) || !fs.existsSync(resolved)) {
-      throw Error("Missing or out-of-bundle link: " + file + " -> " + url);
-    }
-    neighbors.push(resolved);
-    nl++;
-  }
-  adj.set(file, neighbors);
-}
-
-// 5. BFS 校验：从 skills/chadian-video/SKILL.md 出发，包内所有 Markdown 均须可达（0 孤岛）
-const skillEntry = path.join(target, "SKILL.md");
-const visited = new Set([skillEntry]);
-const queue = [skillEntry];
-while (queue.length) {
-  const cur = queue.shift();
-  for (const nxt of adj.get(cur) || []) {
-    if (!visited.has(nxt)) {
-      visited.add(nxt);
-      queue.push(nxt);
+// 不跟随符号链接；只在后面的明确生成范围内写入。
+function inventory() {
+  const files = new Map();
+  const directories = new Set([""]);
+  function walk(rel) {
+    for (const entry of fs.readdirSync(absolute(rel), {withFileTypes: true})) {
+      const key = rel ? rel + "/" + entry.name : entry.name;
+      // 生成树内不能隐藏同名目录：整体替换前必须把其中的不明内容报出来。
+      if (excluded.has(entry.name) && !key.startsWith(generated)) continue;
+      if (entry.isSymbolicLink()) throw Error("Symlink is not supported; refusing to read or replace: " + key);
+      if (entry.isDirectory()) { directories.add(key); walk(key); }
+      else if (entry.isFile()) files.set(key, fs.readFileSync(absolute(key)));
+      else throw Error("Unsupported filesystem entry: " + key);
     }
   }
-}
-const unreachable = bundleFiles.filter(f => !visited.has(f)).map(f => path.relative(target, f));
-if (unreachable.length) {
-  throw Error("Unreachable island markdown(s) in bundle: " + unreachable.join(", "));
+  walk("");
+  return {files, directories};
 }
 
-const actual = [...walk(root)].filter(f => path.basename(f).toUpperCase() === "SKILL.MD");
-if (actual.length !== 1 || actual[0] !== skillEntry) {
-  throw Error("Only skills/chadian-video/SKILL.md may be discoverable");
+function assertManagedTree(snapshot) {
+  // 历史生成目录只包含这五个模块和直接 Markdown 卡片；不删除不明人工目录或资产。
+  for (const key of [...snapshot.files.keys(), ...snapshot.directories]) {
+    if (!key.startsWith(generated)) continue;
+    const [name, part, file, ...extra] = key.slice(generated.length).split("/");
+    const directory = snapshot.directories.has(key);
+    const valid = modules.includes(name) && !extra.length && (directory
+      ? (!part || (part === "references" && !file))
+      : ((part === "模块入口.md" && !file) || (part === "references" && file?.endsWith(".md"))));
+    if (!valid) throw Error("Unmanaged entry inside generated modules; move or review it first: " + key);
+  }
 }
 
-const expected = new Set(
-  modules.flatMap(name => {
-    const dir = path.join(target, "模块", name);
-    return [
-      path.join(dir, "模块入口.md"),
-      ...fs.readdirSync(path.join(source, name, "references")).map(f => path.join(dir, "references", f)),
-    ];
-  })
-);
-for (const file of walk(path.join(target, "模块"))) {
-  if (!expected.delete(file)) throw Error("Unexpected generated module file: " + file);
+function candidateFor(snapshot) {
+  assertManagedTree(snapshot);
+  const files = new Map(snapshot.files);
+  for (const key of files.keys()) if (key.startsWith(generated)) files.delete(key);
+  for (const name of modules) {
+    const source = ".agents/skills/" + name + "/";
+    const entry = source + "模块入口.md";
+    text(files, entry);
+    files.set(generated + name + "/模块入口.md", files.get(entry));
+    for (const [key, bytes] of snapshot.files) {
+      if (!key.startsWith(source) || key === entry) continue;
+      const remainder = key.slice(source.length);
+      if (!/^references\/[^/]+\.md$/.test(remainder)) throw Error("Review new resource type before bundling: " + key);
+      // 原始字节复制，不重写源卡；现有 LF 保持 LF，镜像与源卡始终一致。
+      files.set(generated + name + "/" + remainder, bytes);
+    }
+  }
+  const routes = JSON.parse(text(files, "scripts/中文调用表.json"));
+  if (!Array.isArray(routes) || !routes.length) throw Error("Route table must be a nonempty array");
+  for (const row of routes) {
+    if (!Array.isArray(row) || row.length !== 3 || row.some(value => typeof value !== "string" || !value || /[\r\n]/.test(value))) throw Error("Invalid route row");
+    row[2] = row[2].replace(/(^|\/)入口\.md$/, "$1模块入口.md");
+    if (/[\\\s?#<>()]/.test(row[2]) || path.posix.normalize(row[2]) !== row[2] || !modules.includes(row[2].split("/")[0]) || !files.has(".agents/skills/" + row[2])) throw Error("Invalid route destination: " + row[2]);
+  }
+  const escape = value => value.replace(/([\\|\[\]])/g, "\\$1");
+  for (const [file, prefix] of [["AGENTS.md", "./.agents/skills/"], ["README.md", "./.agents/skills/"], [bundle + "/SKILL.md", "./模块/"]]) {
+    const before = text(files, file);
+    const start = "<!-- task-routes:start -->", end = "<!-- task-routes:end -->";
+    if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) > before.indexOf(end)) throw Error("Expected one task route block: " + file);
+    const rows = routes.map(([task, label, dest]) => `| ${escape(task)} | [${escape(label)}](${prefix}${dest}) |`);
+    files.set(file, Buffer.from(before.replace(/<!-- task-routes:start -->[\s\S]*?<!-- task-routes:end -->/, [start, "| 想做什么 | 先看 |", "| --- | --- |", ...rows, end].join("\n"))));
+  }
+  const agents = text(files, "AGENTS.md");
+  const boundary = "\n## 只读命中的任务入口";
+  if (!agents.includes(boundary)) throw Error("Missing common rules boundary in AGENTS.md");
+  const common = agents.split(boundary)[0].replace(/^# 差点视频 Agent 入口(?=\n|$)/, "# 差点视频共通规则");
+  if (!common.startsWith("# 差点视频共通规则\n")) throw Error("Failed to rewrite common rules heading");
+  files.set(bundle + "/共通规则.md", Buffer.from(common.trimEnd() + "\n"));
+  return {files, routes};
 }
-if (expected.size) throw Error("Generated module files missing");
 
-console.log(
-  JSON.stringify({
-    markdown: nc,
-    reachable: visited.size,
-    islands: unreachable.length,
-    localLinks: nl,
-    routes: routes.length,
-    modules: modules.length,
-    installEntrypoints: actual.length,
-  })
-);
+function validate(files, routes, originalDirectories) {
+  const directories = new Set([...originalDirectories].filter(key => !key.startsWith(generated)));
+  for (const key of files.keys()) {
+    for (let parent = path.posix.dirname(key); parent !== "."; parent = path.posix.dirname(parent)) directories.add(parent);
+  }
+  const markdown = [...files.keys()].filter(file => file.toLowerCase().endsWith(".md"));
+  const packageMarkdown = markdown.filter(file => file.startsWith(bundle + "/"));
+  const adjacency = new Map();
+  let allLinks = 0, packageLinks = 0;
+  for (const file of markdown) {
+    const body = text(files, file);
+    if (file.startsWith(generated) && /\bAGENTS\.md\b/.test(body)) throw Error("Out-of-bundle AGENTS.md mention inside module card: " + file);
+    const neighbors = [];
+    for (const {url, line} of markdownLinks(body, file)) {
+      if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(url)) continue;
+      let relative;
+      try { relative = decodeURIComponent(url.split(/[?#]/)[0]); }
+      catch { throw Error(`${file}:${line}: malformed URL encoding: ${url}`); }
+      if (relative.includes("\\") || relative.includes("\0") || relative.startsWith("/")) throw Error(`${file}:${line}: use a relative file path with forward slashes: ${url}`);
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(file), relative));
+      const inBundle = file.startsWith(bundle + "/");
+      if (resolved === ".." || resolved.startsWith("../") || (!files.has(resolved) && !directories.has(resolved)) || (inBundle && resolved !== bundle && !resolved.startsWith(bundle + "/"))) throw Error(`${file}:${line}: missing or out-of-scope link: ${url}`);
+      neighbors.push(resolved);
+      allLinks++;
+      if (inBundle) packageLinks++;
+    }
+    adjacency.set(file, neighbors);
+  }
+  const skill = bundle + "/SKILL.md";
+  const entries = [...files.keys()].filter(file => path.posix.basename(file).toUpperCase() === "SKILL.MD");
+  if (entries.length !== 1 || entries[0] !== skill) throw Error("Only skills/chadian-video/SKILL.md may be discoverable");
+  const visited = new Set([skill]);
+  const queue = [skill];
+  for (let i = 0; i < queue.length; i++) {
+    for (const next of adjacency.get(queue[i]) || []) if (!visited.has(next)) { visited.add(next); queue.push(next); }
+  }
+  const islands = packageMarkdown.filter(file => !visited.has(file));
+  if (islands.length) throw Error("Unreachable island markdown(s) in bundle: " + islands.join(", "));
+  return {markdown: packageMarkdown.length, reachable: packageMarkdown.filter(file => visited.has(file)).length, islands: 0, localLinks: packageLinks, repositoryMarkdown: markdown.length, repositoryLocalLinks: allLinks, routes: routes.length, modules: modules.length, installEntrypoints: entries.length};
+}
+
+function changes(before, after) {
+  const changed = [...after.keys()].filter(key => !before.has(key) || !before.get(key).equals(after.get(key)));
+  const removed = [...before.keys()].filter(key => !after.has(key));
+  return {changed, removed};
+}
+
+function publish(snapshot, candidate, delta) {
+  const current = inventory();
+  const concurrent = changes(snapshot.files, current.files);
+  if (concurrent.changed.length || concurrent.removed.length || [...snapshot.directories].some(dir => !current.directories.has(dir)) || [...current.directories].some(dir => !snapshot.directories.has(dir))) throw Error("Repository changed during validation; retry from the current files");
+  const moduleChanged = [...delta.changed, ...delta.removed].some(key => key.startsWith(generated));
+  const operations = [];
+  // 所有验证已经完成。暂存与备份在同一文件系统，失败按相反顺序回滚。
+  const stage = fs.mkdtempSync(path.join(root, ".chadian-video-build-"));
+  let cleanup = true;
+  try {
+    function prepare(destination, writeStage) {
+      const staged = path.join(stage, "new-" + operations.length);
+      const backup = path.join(stage, "old-" + operations.length);
+      writeStage(staged);
+      operations.push({destination, staged, backup, saved: false, installed: false});
+    }
+    if (moduleChanged) prepare(absolute(generated.slice(0, -1)), staged => {
+      fs.mkdirSync(staged);
+      for (const [key, bytes] of candidate) if (key.startsWith(generated)) {
+        const destination = path.join(staged, ...key.slice(generated.length).split("/"));
+        fs.mkdirSync(path.dirname(destination), {recursive: true});
+        fs.writeFileSync(destination, bytes);
+      }
+    });
+    for (const key of delta.changed.filter(key => !key.startsWith(generated))) {
+      prepare(absolute(key), staged => {
+        fs.writeFileSync(staged, candidate.get(key));
+        if (fs.existsSync(absolute(key))) fs.chmodSync(staged, fs.statSync(absolute(key)).mode & 0o777);
+      });
+    }
+    for (const operation of operations) {
+      if (fs.existsSync(operation.destination)) {
+        if (fs.lstatSync(operation.destination).isSymbolicLink()) throw Error("Refusing to replace a symlink: " + operation.destination);
+        fs.renameSync(operation.destination, operation.backup);
+        operation.saved = true;
+      }
+      fs.renameSync(operation.staged, operation.destination);
+      operation.installed = true;
+    }
+  } catch (error) {
+    for (const operation of operations.reverse()) {
+      try {
+        if (operation.installed) fs.rmSync(operation.destination, {recursive: true, force: true});
+        if (operation.saved) fs.renameSync(operation.backup, operation.destination);
+      } catch (rollbackError) {
+        cleanup = false;
+        error.message += `; rollback failed (${rollbackError.message}); recovery retained at ${stage}`;
+      }
+    }
+    throw error;
+  } finally {
+    if (cleanup) fs.rmSync(stage, {recursive: true, force: true});
+  }
+}
+
+try {
+  const args = process.argv.slice(2);
+  if (args.some(arg => arg !== "--check")) throw Error("Usage: node scripts/build-chadian-video.mjs [--check]");
+  const check = args.includes("--check");
+  const snapshot = inventory();
+  const candidate = candidateFor(snapshot);
+  const report = validate(candidate.files, candidate.routes, snapshot.directories);
+  const delta = changes(snapshot.files, candidate.files);
+  if (check && (delta.changed.length || delta.removed.length)) throw Error("Generated content is out of sync (no files written):\n" + [...delta.changed.map(file => "  update: " + file), ...delta.removed.map(file => "  remove: " + file)].join("\n"));
+  if (!check && (delta.changed.length || delta.removed.length)) publish(snapshot, candidate.files, delta);
+  console.log(JSON.stringify({...report, mode: check ? "check" : "build", changedFiles: delta.changed.length, removedFiles: delta.removed.length}));
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
