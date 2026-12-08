@@ -14,6 +14,7 @@
 - 创意立意、排掉套版或多人并行拆镜：[导演提示词与创意](../.agents/skills/creator-director/references/导演提示词与创意.md)。
 - 排简版/详版分镜、设计镜间衔接与余量：[分镜与镜头衔接](../.agents/skills/creator-director/references/分镜与镜头衔接.md)。
 - 复刻视频、还原三维场景或复刻后抽模板：[高保真复刻与模板化](../.agents/skills/creator-director/references/高保真复刻与模板化.md)。
+- 「做成模板／以后复用」、按母版同风格再创作或统一旧作：[风格母版提炼与复用](../.agents/skills/creator-director/references/风格母版提炼与复用.md)。
 
 ### 控件、构图与验收
 - 快速接入画内点选、滑块、三维视图控件：[差点控件快速接入](../.agents/skills/creator-director/references/差点控件快速接入.md)。

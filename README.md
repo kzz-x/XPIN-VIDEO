@@ -52,6 +52,9 @@ npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
 | 差点分镜／接镜头 | [分镜与镜头衔接](./.agents/skills/creator-director/references/分镜与镜头衔接.md) |
 | 续做多镜／换人交接 | [项目续做与交接](./.agents/skills/creator-director/references/项目续做与交接.md) |
 | 差点复刻／按参考还原画面、场景或运镜 | [高保真复刻与模板化](./.agents/skills/creator-director/references/高保真复刻与模板化.md) |
+| 做成模板／提炼成模板／整理成以后可复用的母版／差点模板化 | [风格母版提炼](./.agents/skills/creator-director/references/风格母版提炼与复用.md) |
+| 按这个模板风格做新镜头／同风格重新建模、构图或设计镜头 | [同风格再创作](./.agents/skills/creator-director/references/风格母版提炼与复用.md) |
+| 把旧作品统一成这套风格／用目标风格母版统一另一份作品 | [旧作风格统一](./.agents/skills/creator-director/references/风格母版提炼与复用.md) |
 | 差点控件／点选、滑块、多选 | [差点控件快速接入](./.agents/skills/creator-director/references/差点控件快速接入.md) |
 | 构图不好看／画面诊断／横转竖重排 | [构图与画面诊断](./.agents/skills/creator-director/references/构图与画面诊断.md) |
 | 审片／交付前验收／防呆红线 | [审片与验收](./.agents/skills/creator-director/references/审片与验收.md) |
