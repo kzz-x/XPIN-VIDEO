@@ -46,6 +46,7 @@ npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
 <!-- task-routes:start -->
 | 想做什么 | 先看 |
 | --- | --- |
+| 用现有模板只换标题、文字、数据或素材 | [模板换料短路径](./.agents/skills/creator-director/references/局部修改与效果融合.md) |
 | 只改标题、参数、位置或已有一处 | [局部修改](./.agents/skills/creator-director/references/局部修改与效果融合.md) |
 | 融合两个效果、从 B 抽功能到 A | [效果融合](./.agents/skills/creator-director/references/局部修改与效果融合.md) |
 | 差点导演／只写导演提示词／规划 AI 动效流程 | [导演任务卡（只交方案或提示词）](./.agents/skills/creator-director/references/导演任务卡与动效流程.md) |
@@ -80,5 +81,8 @@ npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
 | 跨工具交接／Blender 导 AE／本地软件 MCP 桥接 | [跨工具交接](./.agents/skills/creator-production-tools/references/跨工具交接.md) |
 | 剪辑／对口播／字幕与成片交接 | [剪辑口播与成片交接](./.agents/skills/creator-production-tools/references/剪辑口播与成片交接.md) |
 | 录制／正式导出规格 | [录制与正式导出](./.agents/skills/creator-production-tools/references/录制与正式导出.md) |
+| 科幻 HUD／界面机制／游戏化科普 | [界面与游戏化科普](./.agents/skills/creator-visual-style/references/界面与游戏化科普.md) |
+| 实际提交生图／生视频、重试、回填分镜 | [生成任务提交边界](./.agents/skills/creator-assets-and-ai-gen/references/生成任务提交边界.md) |
+| 查差点后期资产库／已有母版与案例 | [素材检索与视频截段（先按共通规则查资产库）](./.agents/skills/creator-assets-and-ai-gen/references/素材检索与视频截段.md) |
 <!-- task-routes:end -->
 
