@@ -38,7 +38,7 @@ description: "差点视频团队的中文视频／动效制作规范：导演与
 | 只改标题、参数、位置或已有一处 | [局部修改](./模块/creator-director/references/局部修改与效果融合.md) |
 | 融合两个效果、从 B 抽功能到 A | [效果融合](./模块/creator-director/references/局部修改与效果融合.md) |
 | 差点导演／只写导演提示词／规划 AI 动效流程 | [导演任务卡（只交方案或提示词）](./模块/creator-director/references/导演任务卡与动效流程.md) |
-| 差点分镜／接镜头 | [分镜与镜头衔接](./模块/creator-director/references/分镜与镜头衔接.md) |
+| 差点分镜／接镜头／跳切虚焦转场／失焦时跳切 | [分镜与镜头衔接](./模块/creator-director/references/分镜与镜头衔接.md) |
 | 续做多镜／换人交接 | [项目续做与交接](./模块/creator-director/references/项目续做与交接.md) |
 | 差点复刻／按参考还原画面、场景或运镜 | [高保真复刻与模板化](./模块/creator-director/references/高保真复刻与模板化.md) |
 | 做成模板／提炼成模板／整理成以后可复用的母版／差点模板化 | [风格母版提炼](./模块/creator-director/references/风格母版提炼与复用.md) |
@@ -68,7 +68,7 @@ description: "差点视频团队的中文视频／动效制作规范：导演与
 | 纸片拼贴／Collage／PNG 分层 | [纸片拼贴与分层](./模块/creator-production-tools/references/纸片拼贴与分层.md) |
 | 跨工具交接／Blender 导 AE／本地软件 MCP 桥接 | [跨工具交接](./模块/creator-production-tools/references/跨工具交接.md) |
 | 剪辑／对口播／字幕与成片交接 | [剪辑口播与成片交接](./模块/creator-production-tools/references/剪辑口播与成片交接.md) |
-| 录制／正式导出规格 | [录制与正式导出](./模块/creator-production-tools/references/录制与正式导出.md) |
+| 录制／正式导出规格／导出后快检／透明 MOV 断层 | [录制与正式导出](./模块/creator-production-tools/references/录制与正式导出.md) |
 | 科幻 HUD／界面机制／游戏化科普 | [界面与游戏化科普](./模块/creator-visual-style/references/界面与游戏化科普.md) |
 | 实际提交生图／生视频、重试、回填分镜 | [生成任务提交边界](./模块/creator-assets-and-ai-gen/references/生成任务提交边界.md) |
 | 查差点后期资产库／已有母版与案例 | [素材检索与视频截段（先按共通规则查资产库）](./模块/creator-assets-and-ai-gen/references/素材检索与视频截段.md) |
