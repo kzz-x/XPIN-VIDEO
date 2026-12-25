@@ -1,0 +1,2 @@
+# The Skill builder compares generated Markdown byte for byte on all platforms.
+*.md text eol=lf
