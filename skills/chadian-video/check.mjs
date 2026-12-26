@@ -71,17 +71,24 @@ function change(expected,old,route){
   const source=path.resolve(root,'../..');
   const checkout=path.resolve(source,folder)===root&&fs.existsSync(path.join(source,'.git'));
   const at=(...args)=>git('-C',source,...args).trim();
-  const pristine=()=>[url,url.slice(0,-4),'git@github.com:'+repo+'.git','ssh://git@github.com/'+repo+'.git'].includes(at('remote','get-url','origin'))&&at('branch','--show-current')==='main'&&!at('status','--porcelain');
+  const pristine=()=>[url,url.slice(0,-4),'git@github.com:'+repo+'.git','ssh://git@github.com/'+repo+'.git'].includes(at('remote','get-url','origin'))&&at('branch','--show-current')==='main'&&!at('status','--porcelain','--untracked-files=normal');
   if(checkout)ensure(pristine(),'源码有手改、非主分支或来源不同');
   git('init','--quiet','--bare','--template=','.');
   ensure(git('ls-remote','--get-url',url).trim()===url,'来源重定向');
   git('fetch','--quiet','--depth=1','--no-tags','--no-recurse-submodules',url,'refs/heads/main:refs/heads/release');
   const rows=git('ls-tree','-rz','release:'+folder).split('\0').filter(Boolean);
   ensure(rows.length>0&&rows.length<256,'文件数量异常');
-  const base=path.join(path.basename(parent)==='skills'?path.dirname(parent):parent,'.chadian-video-backups');
-  fs.mkdirSync(base,{recursive:true,mode:0o700});
-  ensure(!path.relative(base,fs.realpathSync(base)),'备份路径重定向');
-  const batch=fs.mkdtempSync(path.join(base,'change-')),next=path.join(batch,'next'),prior=path.join(batch,'previous');
+  // Never put verification files in a checkout. Independent installs still need a same-volume backup.
+  let next,prior;
+  if(checkout){
+   next=path.join(tmp,'next');
+  }else{
+   const base=path.join(path.basename(parent)==='skills'?path.dirname(parent):parent,'.chadian-video-backups');
+   fs.mkdirSync(base,{recursive:true,mode:0o700});
+   ensure(!path.relative(base,fs.realpathSync(base)),'备份路径重定向');
+   const batch=fs.mkdtempSync(path.join(base,'change-'));
+   next=path.join(batch,'next');prior=path.join(batch,'previous');
+  }
   for(const row of rows){
    const m=/^100(?:644|755) blob ([0-9a-f]{40})\t(.+)$/.exec(row),n=m?.[2];
    ensure(m&&regular(n),'非预期文件');
@@ -96,7 +103,7 @@ function change(expected,old,route){
    ensure(/^[a-f0-9]{40}$/.test(id),'提交异常');phase='source';
    at('fetch','--no-tags','--no-recurse-submodules',url,'refs/heads/main');
    ensure(at('rev-parse','FETCH_HEAD')===id&&pristine()&&verify(root)===old,'仓库在更新中');
-   at('merge','--ff-only',id);
+   at('-c','core.autocrlf=false','merge','--ff-only',id);
    ensure(verify(root)===expected,'请核对仓库换行或并发变更');return reread(expected,route);
   }
   phase='switch';fs.renameSync(root,prior);
