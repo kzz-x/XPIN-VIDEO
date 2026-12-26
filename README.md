@@ -15,6 +15,8 @@ npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
 每条规则只维护在一个地方：全局边界改 [AGENTS.md](./AGENTS.md)（构建时自动生成安装包内共通规则），专项操作改 `.agents/skills/` 对应卡片，路由表改 `scripts/中文调用表.json`，README 只做导航。案例和开发计划不自动升格为规则；更新后按 [维护与发布](./维护与发布.md) 运行 `node scripts/build-chadian-video.mjs` 完成同步与静态核对。
 
 
+Windows 用户可按需开启[登录和每日自动更新](./scripts/auto-update/自动更新.md)，分别选择差点视频、chadian-cli 同事版或两项。
+
 ## 先选你现在要做什么
 
 | 任务 | 去哪里 | 先做什么 |
