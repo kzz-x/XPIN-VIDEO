@@ -55,8 +55,14 @@ async function online(){
  catch(e){
   if(own)throw e;
   phase='curl';
-  const result=execFileSync('curl',['-q','--proto','=https','--max-time','14','-fsS','https://raw.githubusercontent.com/'+repo+'/main/'+folder+'/version.sha256'],opts).trim();
-  ensure(/^[a-f0-9]{64}$/.test(result),'远端版本信息异常');return result;
+  // Prefer the same GitHub endpoint as gh. Never send a private request anonymously.
+  let content;
+  try{content=execFileSync('curl',['-q','--proto','=https','--max-time','8','-fsS','https://api.github.com/'+endpoint],opts)}
+  catch{
+   const result=execFileSync('curl',['-q','--proto','=https','--max-time','14','-fsS','https://raw.githubusercontent.com/'+repo+'/main/'+folder+'/version.sha256'],opts).trim();
+   ensure(/^[a-f0-9]{64}$/.test(result),'远端版本信息异常');return result;
+  }
+  response=JSON.parse(content);
  }
  const hash=Buffer.from(response.content,'base64').toString().trim();
  ensure(/^[a-f0-9]{64}$/.test(hash),'发布指纹异常');return hash;

@@ -71,3 +71,45 @@ test('checkout update stays outside the tree, refuses edits and head races, read
   if(path.dirname(tmp)===fs.realpathSync(os.tmpdir())&&path.basename(tmp).startsWith('checkout-test-')&&!fs.lstatSync(tmp).isSymbolicLink())fs.rmSync(tmp,{recursive:true,force:true,maxRetries:3});
  }
 });
+
+// No GitHub client. Stub only the subprocess transport and observe the two fixed public paths.
+function noClient(){
+ const cp=require('node:child_process'),fs=require('node:fs');
+ cp.execFileSync=(app,args)=>{
+  if(app==='gh')throw Object.assign(Error('no client'),{code:'ENOENT'});
+  if(app!=='curl')throw Error('no other transport');
+  const url=args.at(-1);
+  fs.appendFileSync(process.env.PROBE_LOG,url+'\n');
+  if(url.startsWith('https://api.github.com/')){
+   if(process.env.MODE==='unavailable')throw Error('network');
+   return JSON.stringify({content:Buffer.from(process.env.MODE==='malformed'?'invalid':process.env.HASH).toString('base64')});
+  }
+  if(url.startsWith('https://raw.githubusercontent.com/'))return process.env.HASH;
+  throw Error('unknown source');
+ };
+ require('node:module').syncBuiltinESMExports();
+}
+test('public API when gh is missing, raw path on transport failure, no anonymous private request',()=>{
+ const tmp=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'video-api-'));
+ try{
+  const script=path.join(tmp,'fixture.cjs'),dir=path.join(root,folder),check=path.join(dir,'check.mjs');
+  const hash=fs.readFileSync(path.join(dir,'version.sha256'),'utf8').trim();
+  const repo=fs.readFileSync(check,'utf8').match(/const repo='([^']+)'/)[1];
+  const api='https://api.github.com/repos/'+repo+'/contents/'+folder+'/version.sha256?ref=main';
+  const raw='https://raw.githubusercontent.com/'+repo+'/main/'+folder+'/version.sha256';
+  fs.writeFileSync(script,'('+noClient.toString()+')()');
+  for(const mode of ['available','unavailable','malformed']){
+   const log=path.join(tmp,mode+'.txt');fs.writeFileSync(log,'');
+   const r=spawnSync(process.execPath,['--require',script,check,'--check'],{...options,cwd:tmp,env:{...process.env,PROBE_LOG:log,HASH:hash,MODE:mode}});
+   const requests=fs.readFileSync(log,'utf8').trim().split('\n').filter(Boolean);
+   if(folder.startsWith('dist/')){
+    assert.equal(r.status,1);assert.match(r.stderr,/ENOENT/);assert.deepEqual(requests,[]);continue;
+   }
+   assert.deepEqual(requests,mode==='unavailable'?[api,raw]:[api]);
+   if(mode==='malformed'){assert.equal(r.status,1);assert.match(r.stderr,/发布指纹异常/)}
+   else{assert.equal(r.status,0,r.stderr);assert.equal(r.stdout.trim(),'current '+hash.slice(0,10))}
+  }
+ }finally{
+  if(path.dirname(tmp)===fs.realpathSync(os.tmpdir())&&path.basename(tmp).startsWith('video-api-'))fs.rmSync(tmp,{recursive:true,force:true});
+ }
+});

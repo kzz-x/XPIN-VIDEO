@@ -92,6 +92,6 @@ npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
 <!-- task-routes:end -->
 
 实际执行由 Agent 按入口发起核版，单纯打开文件不会拦截。核版失败保留本地并说明阶段。仅检查用 --check，同一任务已查版本后补读用 --local 加专项名，不联网。Windows 从目录外调用。只用本机真实目录，先核父级和共享映射，不能把多个入口重复替换。换版备份在扫描目录外的 .chadian-video-backups，保留供本人核对后手动处理。系统生成的普通 .DS_Store 和 Thumbs.db 不计手改，其他未知内容、链接和硬链接保留待核。对没有内置检查的旧版，先备份并迁入一次完整目录。
-无 gh 时用系统 curl 通过 HTTPS 核公开版，沿用其代理设置。更新仍需 Git。源码仅在正确仓库的干净 main 分支快进，SSH 来源也通过固定 HTTPS 地址校对。
+无 gh 时用系统 curl 通过 HTTPS 读取 GitHub 的公开版本信息，沿用其代理设置。官方接口无法连接或限流时再试原仓库的原始文件地址。版本内容异常就停止。更新仍需 Git。源码仅在正确仓库的干净 main 分支快进，SSH 来源也通过固定 HTTPS 地址校对。
 
 从仓库直接使用时，新文件在系统临时目录校验。初次从旧检查程序迁移，请先核对仓库来源与本机改动，在干净的 main 上执行 git pull --ff-only。遇到上次失败遗留的 .chadian-video-backups 时先辨认并保留现场，勿强制覆盖。已正确安装的独立副本不需要此步骤。
