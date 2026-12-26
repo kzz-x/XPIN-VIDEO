@@ -61,7 +61,11 @@ function enter(argv){
   expect(check||['current','updated'].includes(proof.status),'not-current');
   const receipt={...stamp,...proof,finished:now(),bodySHA256:body?sha(body):null};
   if(!check)save(key,receipt);
-  console.log(JSON.stringify(receipt));
+  // Keep fingerprints and per-file details on the device. Only route the verified section to the caller.
+  const summary={id:receipt.id.slice(0,8),status:proof.status,mode:proof.mode,version:proof.version,
+    revision:proof.revision?.slice(0,9),core:proof.core?.slice(0,9),route:proof.route,
+    entry:!proof.route||proof.route==='entry'?proof.entry:undefined};
+  console.log(JSON.stringify(summary));
   if(body)console.log(body);
  }catch(err){
   const detail=String(err.message||'failed').split(/\r?\n/)[0].slice(0,170);
