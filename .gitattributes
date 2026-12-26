@@ -1,5 +1,7 @@
 # The Skill builder compares generated Markdown byte for byte on all platforms.
 *.md text eol=lf
 
-/scripts/auto-update/** text eol=lf
+/skills/chadian-video/check.mjs text eol=lf
+/skills/chadian-video/version.sha256 text eol=lf
+/scripts/build-chadian-video.mjs text eol=lf
 /skills/chadian-video/agents/openai.yaml text eol=lf

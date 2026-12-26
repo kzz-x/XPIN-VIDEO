@@ -15,7 +15,7 @@ npx skills add kzz-x/XPIN-VIDEO --skill chadian-video
 每条规则只维护在一个地方：全局边界改 [AGENTS.md](./AGENTS.md)（构建时自动生成安装包内共通规则），专项操作改 `.agents/skills/` 对应卡片，路由表改 `scripts/中文调用表.json`，README 只做导航。案例和开发计划不自动升格为规则；更新后按 [维护与发布](./维护与发布.md) 运行 `node scripts/build-chadian-video.mjs` 完成同步与静态核对。
 
 
-首次安装后，按[调用前检查与专项直读](./scripts/auto-update/自动更新.md)配置本机入口。每次实际调用才检查 GitHub，有更新当次用新版。已配置旧定时任务的设备按同一说明迁移。
+安装完整的 skills/chadian-video 目录即可。每次实际调用先由 Agent 从目录外运行 `node "<本 Skill 目录>/check.mjs"`，比较本仓库 main 的安装包指纹。相同直接用，有变化仅更新本版并重读，专项可直接返回对应段。需要 Node.js 22 和 Git，公开版可不登录。安装包自带检查，无需全局配置或定时任务。旧版没有内置检查时，先用原渠道升级一次。手改、来源冲突或网络异常时保留原件并提示。仓库内单看工作页时从仓库根运行 node skills/chadian-video/check.mjs。
 
 ## 先选你现在要做什么
 

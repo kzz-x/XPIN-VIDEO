@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -94,6 +95,10 @@ function candidateFor(snapshot) {
   const common = agents.split(boundary)[0].replace(/^# 差点视频 Agent 入口(?=\n|$)/, "# 差点视频共通规则");
   if (!common.startsWith("# 差点视频共通规则\n")) throw Error("Failed to rewrite common rules heading");
   files.set(bundle + "/共通规则.md", Buffer.from(common.trimEnd() + "\n"));
+  const sha = data => createHash("sha256").update(data).digest("hex");
+  const stamp = bundle + "/version.sha256";
+  const keys = [...files.keys()].filter(k => k.startsWith(bundle + "/") && k !== stamp).sort();
+  files.set(stamp, Buffer.from(sha(keys.map(k => sha(files.get(k)) + "  " + k.slice(bundle.length + 1) + "\n").join("")) + "\n"));
   return {files, routes};
 }
 

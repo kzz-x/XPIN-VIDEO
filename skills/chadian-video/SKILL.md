@@ -5,7 +5,8 @@ description: "公司通用视频后期。按交付物选导演、分镜、剪辑
 
 # 差点视频
 
-> 每次获准调用含专项直读，先运行 node "$HOME/.chadian-update/use.cjs" video 查 GitHub。仅凭本次成功回执重读生效版本，同次不重复。未配置或检查失败先说明，不把缓存当新版。 专项在 video 后加 style、subtitle、jump 或 export，仅取样式、口播字幕、跳切虚焦或导出后快检。讨论或引用不触发。
+> 每次实际调用含专项直读，先从目录外运行 node "<本 Skill 目录>/check.mjs" 查 GitHub。更新后立即重读生效段，同次只查一次。失败先说明并停用旧稿。只查加 --check，禁联网或仅讨论时不运行。
+> 只需专项时在命令后加对应参数，直接用返回段。样式 style、口播字幕 subtitle、序列 sequence、透明动效 overlay、声道 audio、跳切 jump、导出快检 export、逐帧 frames、规格 formats。
 
 先按实际交付物、禁改项和停点选卡。执行前核[共通规则](./共通规则.md)的范围、授权、工程保护及相关段。频道和设备预设只在适用时读。每次先取一张主卡，阶段变化再补依赖，不扫描整套卡片。
 
