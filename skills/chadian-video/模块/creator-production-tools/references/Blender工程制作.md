@@ -1,5 +1,7 @@
 # 工具链 3｜Blender 三维制作与桥接检查
 
+> 单独调用本卡或直读章节，先运行 node "$HOME/.chadian-update/use.cjs" video。仅用本次成功回执核过的正文，已核不重查。
+
 > 何时读取：制作影视级物理渲染、复杂三维结构、写实材质 Blender 工程，或通过 Blender MCP 桥接与 Blender–AE 互传时。
 
 ---

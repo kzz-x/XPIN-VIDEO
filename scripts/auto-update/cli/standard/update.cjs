@@ -21,22 +21,30 @@ function destination(id){
   protectedPath(target,true);return target;
 }
 function command(file,args,opts={}){
-  const env={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never',GH_PROMPT_DISABLED:'1',GH_HOST:'github.com',GIT_CONFIG_NOSYSTEM:'0',GH_NO_UPDATE_NOTIFIER:'1'};
+  const env={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never',GIT_ALLOW_PROTOCOL:'https',GH_PROMPT_DISABLED:'1',GH_HOST:'github.com',GIT_CONFIG_NOSYSTEM:'0',GH_NO_UPDATE_NOTIFIER:'1'};
   for(const k of ['GIT_WORK_TREE','GIT_DIR','GIT_INDEX_FILE','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_OBJECT_DIRECTORY','GIT_CONFIG_COUNT','GIT_CONFIG_PARAMETERS','NODE_OPTIONS','NODE_PATH'])delete env[k];
   try{return cp.execFileSync(file,args,{env,stdio:['ignore','pipe','pipe'],timeout:28000,maxBuffer:5e6,windowsHide:true,...opts})}
   catch{ensure(false,'command-failed')}
 }
-const git=(wd,...args)=>command('git',['-c','credential.interactive=false','-c','protocol.file.allow=never','-c','protocol.ext.allow=never','-c','core.hooksPath='+p.join(wd,'no-hooks'),'-C',wd,...args]);
+const git=(wd,...args)=>command('git',['-c','http.followRedirects=false','-c','credential.interactive=false','-c','protocol.file.allow=never','-c','protocol.ext.allow=never','-c','core.hooksPath='+p.join(wd,'no-hooks'),'-C',wd,...args]);
 const gh=(...a)=>command('gh',a).toString().trim();
 const publisher='kzz-x/chadian-cli';
 function standardRelease(){const tag=gh('release','view','--repo',publisher,'--json','tagName','--jq','.tagName');ensure(tag.startsWith('v')&&valid(tag.slice(1)),'invalid-public-tag');return tag.slice(1)}
 function tagObject(repo,label){
   const tag='refs/tags/'+label,remote='https://github.com/'+repo+'.git';
+  ensure(git(os.tmpdir(),'ls-remote','--get-url',remote).toString().trim()===remote,'origin-changed');
   const rows=git(os.tmpdir(),'ls-remote','--tags',remote,tag,tag+'^{}').toString().trim().split(/\r?\n/).map(s=>s.split(/\s+/));
   const row=key=>rows.find(a=>a[1]===key)?.[0];
   const object=row(tag),commit=row(tag+'^{}')||object;
   ensure(/^[a-f0-9]{40}$/.test(object)&&/^[a-f0-9]{40}$/.test(commit),'tag-unavailable');
   return {remote,tag,object,commit};
+}
+function verifiedManifest(repo,label,raw){
+  const pinned=tagObject(repo,label);
+  const gitId=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+  const remoteId=gh("api","repos/"+repo+"/git/trees/"+pinned.commit,"--jq",'.tree[]|select(.path=="manifest.json" and .mode=="100644")|.sha');
+  ensure(remoteId===gitId,"release-manifest-differs");
+  return pinned.commit;
 }
 function safeName(name){
   ensure(typeof name==='string'&&/^[\w-][\w.-]*(\/[\w-][\w.-]*)*$/.test(name)&&!name.split('/').some(part=>/[.]$/.test(part)||/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(part)),'invalid-member');
@@ -125,7 +133,8 @@ async function official(){
 async function handle(dest,local,mode){
   if(dest===destination('shared')&&knownAlias(destination('agy')))ensure(false,'linked-standard');
   const current=local.pkg.version,latest=standardRelease();
-  if(cmp(current,latest)>=0)return {status:'current-or-newer',latest};
+  ensure(cmp(current,latest)<=0,'newer-local');
+  if(current===latest)return {status:'current',latest,revision:verifiedManifest(publisher,'v'+current,local.raw)};
   const updater=await official(),releases=new Map();
   try{
     function read(v,name){
@@ -134,7 +143,7 @@ async function handle(dest,local,mode){
       return releases.get(v).read(name);
     }
     const result=updater({dest,latest,apply:mode==='update',read});
-    if(result.status==='updated')return {status:'updated',latest};
+    if(result.status==='updated')return {status:'updated',latest,revision:releases.get(latest).commit};
     return result;
   }finally{for(const r of releases.values())r.close()}
 }

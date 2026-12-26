@@ -1,5 +1,7 @@
 # 工具链 2｜After Effects 工程制作与避坑卡
 
+> 单独调用本卡或直读章节，先运行 node "$HOME/.chadian-update/use.cjs" video。仅用本次成功回执核过的正文，已核不重查。
+
 > 何时读取：真正读写 After Effects 工程、编写/审查 ExtendScript（JSX）或通过 AE MCP 桥接操作时。禁止自动加载冗长过时的巨型外部 AE 规范包。
 
 ---

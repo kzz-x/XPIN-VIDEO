@@ -92,7 +92,7 @@ function load(home,dir,mode){
   }
   visit(dir,'');return {map,hash:verify(map,mode)};
 }
-function gitSnapshot(mode){
+function gitSnapshot(mode,headOnly=false){
   const {origin,dir,manifest}=products[mode];
   const tempRoot=fs.realpathSync(os.tmpdir()),cwd=fs.mkdtempSync(path.join(tempRoot,'cdv-'));
   const env={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'never',GIT_ALLOW_PROTOCOL:'https',
@@ -107,6 +107,11 @@ function gitSnapshot(mode){
   try{
     git(['init','--quiet','--bare','--initial-branch=local','--template=','.']);
     requireOK(text(git(['ls-remote','--get-url',origin])).trim()===origin,'禁止远端地址改写');
+    if(headOnly){
+      const ref=text(git(['ls-remote','--exit-code','--refs',origin,'refs/heads/main'])).trim();
+      const found=/^([0-9a-f]{40})\trefs\/heads\/main$/.exec(ref);
+      requireOK(found,'未能确定发布提交');return found[1];
+    }
     git(['fetch','--quiet','--no-tags','--depth=1','--no-recurse-submodules','--no-write-fetch-head',origin,'refs/heads/main:refs/heads/release']);
     const revision=text(git(['rev-parse','refs/heads/release^{commit}'])).trim();
     requireOK(/^[0-9a-f]{40}$/.test(revision),'未取得发布提交');
@@ -228,4 +233,4 @@ if(require.main===module){
   try{console.log(JSON.stringify({time:new Date().toISOString(),...run(parse(process.argv.slice(2)))}))}
   catch(e){console.error(JSON.stringify({time:new Date().toISOString(),status:'blocked',error:e.message}));process.exitCode=1}
 }
-module.exports={run,parse,verify,load};
+module.exports={run,parse,verify,load,gitSnapshot};
