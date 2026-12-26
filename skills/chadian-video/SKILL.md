@@ -1,16 +1,16 @@
 ---
 name: chadian-video
-description: "差点视频团队的中文视频／动效制作规范：导演与分镜、新镜头制作、局部修改、模板提炼与复用（做成模板、换内容复用、同风格再创作、统一旧作风格）、高保真复刻、差点控件、构图、审片验收、视觉风格、素材检索与 AI 生成，以及 AE、Blender、Three.js、剪辑口播、跨工具交接与录制导出；按任务查阅可访问的差点后期资产库。适用于视频或动效工程语境下的制作与修改；只问规范、找模板或文档、评价“太模板化”或非视频任务，不启动制作。是否调用本 Skill 按当前用户要求或宿主配置。"
+description: "公司通用视频后期。按交付物选导演、分镜、剪辑、字幕、素材、模板、视觉、复刻、动效、工程、交接、审片或导出。适合视频制作与修改。非视频不启用，转述或仅咨询不制作。按用户和宿主授权使用。"
 ---
 
 # 差点视频
 
-按本轮交付物、禁改项和停点选卡。先判定短硬件部适用范围，不凭题材套用团队默认。写稿或制作先从[共通规则](./共通规则.md)核对项目归属、范围、权限、发布与重试及命中段。随后读一张主卡。依赖只在执行该动作前补读。上一阶段条件齐备才继续。
+先按实际交付物、禁改项和停点选卡。执行前核[共通规则](./共通规则.md)的范围、授权、工程保护及相关段。频道和设备预设只在适用时读。每次先取一张主卡，阶段变化再补依赖，不扫描整套卡片。
 
 ## 先判定本轮交什么（按顺序，命中即停）
 
 1. 只问、查档或找参考，读对应段即答。查库用共通资产段和检索卡，只列候选。评价“太模板化”或单纯存档不启动制作。只报名称且无上下文才问目标。
-2. 只交提示词、方案、分镜或诊断，按该产物选卡即停。指定工程仍核实际实现与同版动态。口播新设计先核作者意图。
+2. 只交提示词、方案、分镜或诊断，按该产物选卡即停。指定工程仍核实际实现与同版动态。口播设计先核已给意图和项目中的决策分工。
 3. 剪辑、字幕、控件、生成、审片和导出直达对应卡。实际提交、重试或回填先核生成任务提交边界。
 4. 只调曲线、节奏或关键帧走动画时间轴。换料、单处修补或效果融合走局部修改。重设计超出授权则停在方案。
 5. 复刻先做指定部分。模板按下节分流，固定展示和 A 提炼先核镜头认可状态。现有工程专项直达宿主卡。
@@ -40,21 +40,21 @@ description: "差点视频团队的中文视频／动效制作规范：导演与
 | 只改标题、参数、位置或已有一处 | [局部修改](./模块/creator-director/references/局部修改与效果融合.md) |
 | 融合两个效果、从 B 抽功能到 A | [效果融合](./模块/creator-director/references/局部修改与效果融合.md) |
 | 差点导演／只写导演提示词／规划 AI 动效流程 | [导演任务卡（只交方案或提示词）](./模块/creator-director/references/导演任务卡与动效流程.md) |
-| 差点分镜／接镜头／跳切虚焦转场／失焦时跳切 | [分镜与镜头衔接](./模块/creator-director/references/分镜与镜头衔接.md) |
-| 续做多镜／换人交接 | [项目续做与交接](./模块/creator-director/references/项目续做与交接.md) |
+| 整理协作稿／镜号与剪点／分镜衔接／跳切虚焦／失焦时跳切 | [分镜与镜头衔接](./模块/creator-director/references/分镜与镜头衔接.md) |
+| 续做多镜／换人交接／交接草稿 | [项目续做与交接](./模块/creator-director/references/项目续做与交接.md) |
 | 差点复刻／按参考还原画面、场景或运镜 | [高保真复刻与模板化](./模块/creator-director/references/高保真复刻与模板化.md) |
 | 做成模板／提炼成模板／整理成以后可复用的母版／差点模板化 | [风格母版提炼](./模块/creator-director/references/风格母版提炼与复用.md) |
 | 按这个模板风格做新镜头／同风格重新建模、构图或设计镜头 | [同风格再创作](./模块/creator-director/references/风格母版提炼与复用.md) |
 | 把旧作品统一成这套风格／用目标风格母版统一另一份作品 | [旧作风格统一](./模块/creator-director/references/风格母版提炼与复用.md) |
 | 差点控件／点选、滑块、多选 | [差点控件快速接入](./模块/creator-director/references/差点控件快速接入.md) |
 | 构图不好看／画面诊断／横转竖重排 | [构图与画面诊断](./模块/creator-director/references/构图与画面诊断.md) |
-| 审片／交付前验收／防呆红线 | [审片与验收](./模块/creator-director/references/审片与验收.md) |
+| 审片／验收／返修复盘／验证改动原因 | [审片与验收](./模块/creator-director/references/审片与验收.md) |
 | 差点风格／找视觉语言 | [视觉风格](./模块/creator-visual-style/模块入口.md) |
 | 点名旧风格 000–017 或 A00 | [旧风格编号速查](./模块/creator-visual-style/references/旧风格编号速查.md) |
 | 差点硬件解构／ROG 工业实验室 | [精密工业与性能可视化](./模块/creator-visual-style/references/精密工业与性能可视化.md) |
 | 视觉技法／物理材质／柔性玻璃／空间动效反查 | [视觉技法与物理材质参考（T01–T12）](./模块/creator-visual-style/references/视觉技法与物理材质参考.md) |
 | 差点封面 | [封面底图](./模块/creator-specialized-craft/references/封面底图.md) |
-| 差点图表 | [图表与数据口径](./模块/creator-specialized-craft/references/图表与数据口径.md) |
+| 差点图表／样本或分母变化／缺失数据 | [图表与数据口径](./模块/creator-specialized-craft/references/图表与数据口径.md) |
 | 差点标注／证据翻译 | [证据标注与翻译](./模块/creator-specialized-craft/references/证据标注与翻译.md) |
 | 包装／转场 | [包装与转场](./模块/creator-specialized-craft/references/包装与转场.md) |
 | 差点素材／截发布会视频 | [素材检索与视频截段](./模块/creator-assets-and-ai-gen/references/素材检索与视频截段.md) |
@@ -62,14 +62,17 @@ description: "差点视频团队的中文视频／动效制作规范：导演与
 | 差点片段／生成可剪辑的视频片段 | [视频锚点（读第二区）](./模块/creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md) |
 | 差点元素／生成后期要用的独立素材 | [独立元素（读第一区）](./模块/creator-assets-and-ai-gen/references/独立素材生成与视频锚点.md) |
 | 差点动效／制作一个新镜头 | [新镜头制作（按当前阶段推进）](./模块/creator-director/references/新镜头完整制作流程.md) |
-| 差点动画／只改已有曲线、节奏或关键帧 | [动画时间轴与关键帧](./模块/creator-production-tools/references/动画时间轴与关键帧.md) |
+| 曲线、关键帧／动作卡顿／时间戳异常 | [动画时间轴与关键帧](./模块/creator-production-tools/references/动画时间轴与关键帧.md) |
 | 工程制作／制作方式待选 | [工程制作与交付](./模块/creator-production-tools/模块入口.md) |
 | 差点 Three.js／HTML 动效工程 | [Three.js 与 HTML 工程](./模块/creator-production-tools/references/ThreeJS与HTML工程.md) |
 | 差点 Blender／三维工程 | [Blender 工程制作](./模块/creator-production-tools/references/Blender工程制作.md) |
 | 差点 AE／AE 工程 | [AE工程制作](./模块/creator-production-tools/references/AE工程制作.md) |
 | 纸片拼贴／Collage／PNG 分层 | [纸片拼贴与分层](./模块/creator-production-tools/references/纸片拼贴与分层.md) |
 | 跨工具交接／Blender 导 AE／本地软件 MCP 桥接 | [跨工具交接](./模块/creator-production-tools/references/跨工具交接.md) |
-| 剪辑／对口播／字幕与成片交接 | [剪辑口播与成片交接](./模块/creator-production-tools/references/剪辑口播与成片交接.md) |
+| 剪辑／对口播／字幕样式与成片交接／已有代理或调色 | [剪辑口播与成片交接](./模块/creator-production-tools/references/剪辑口播与成片交接.md) |
+| PR 同名序列／核对写入目标 | [PR 工程与序列定位](./模块/creator-production-tools/references/剪辑口播与成片交接.md#pr-工程与序列定位) |
+| 透明动效避字幕／竖屏文字区辉光或拖尾 | [透明动效与字幕避让（所有画幅）](./模块/creator-production-tools/references/剪辑口播与成片交接.md#透明动效与字幕避让所有画幅) |
+| 无声／轨道静音／限幅重复 | [静音、响度与声道排查](./模块/creator-production-tools/references/剪辑口播与成片交接.md#静音响度与声道排查) |
 | 录制／正式导出规格／导出后快检／透明 MOV 断层 | [录制与正式导出](./模块/creator-production-tools/references/录制与正式导出.md) |
 | 科幻 HUD／界面机制／游戏化科普 | [界面与游戏化科普](./模块/creator-visual-style/references/界面与游戏化科普.md) |
 | 实际提交生图／生视频、重试、回填分镜 | [生成任务提交边界](./模块/creator-assets-and-ai-gen/references/生成任务提交边界.md) |

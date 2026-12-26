@@ -66,9 +66,19 @@ function candidateFor(snapshot) {
   const routes = JSON.parse(text(files, "scripts/中文调用表.json"));
   if (!Array.isArray(routes) || !routes.length) throw Error("Route table must be a nonempty array");
   for (const row of routes) {
-    if (!Array.isArray(row) || row.length !== 3 || row.some(value => typeof value !== "string" || !value || /[\r\n]/.test(value))) throw Error("Invalid route row");
+    if (!Array.isArray(row) || ![3,4].includes(row.length) || row.some(value => typeof value !== "string" || !value || /[\r\n]/.test(value))) throw Error("Invalid route row");
     row[2] = row[2].replace(/(^|\/)入口\.md$/, "$1模块入口.md");
     if (/[\\\s?#<>()]/.test(row[2]) || path.posix.normalize(row[2]) !== row[2] || !modules.includes(row[2].split("/")[0]) || !files.has(".agents/skills/" + row[2])) throw Error("Invalid route destination: " + row[2]);
+  }
+  // 可选第四列为真实二级标题，解析时仅接受本表使用的字符。
+  for (const row of routes) {
+    if (row.length !== 4) continue;
+    const part = row[3];
+    if (!/^[a-zA-Z0-9\u4e00-\u9fff （）、]+$/.test(part)) throw Error("Invalid section: " + part);
+    const slug = title => title.toLowerCase().replace(/[（）、]/g, "").replace(/ +/g,"-");
+    const titles = text(files, ".agents/skills/" + row[2]).split("\n").filter(line => line.startsWith("## ")).map(line=>line.slice(3).trim());
+    if (!titles.includes(part) || titles.filter(t=>slug(t)===slug(part)).length!==1) throw Error("Missing or ambiguous route heading: " + part);
+    row[2] += "#" + slug(part);
   }
   const escape = value => value.replace(/([\\|\[\]])/g, "\\$1");
   for (const [file, prefix] of [["AGENTS.md", "./.agents/skills/"], ["README.md", "./.agents/skills/"], [bundle + "/SKILL.md", "./模块/"]]) {

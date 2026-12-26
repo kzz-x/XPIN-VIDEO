@@ -20,12 +20,12 @@
     "creator-director/references/导演任务卡与动效流程.md"
   ],
   [
-    "差点分镜／接镜头／跳切虚焦转场／失焦时跳切",
+    "整理协作稿／镜号与剪点／分镜衔接／跳切虚焦／失焦时跳切",
     "分镜与镜头衔接",
     "creator-director/references/分镜与镜头衔接.md"
   ],
   [
-    "续做多镜／换人交接",
+    "续做多镜／换人交接／交接草稿",
     "项目续做与交接",
     "creator-director/references/项目续做与交接.md"
   ],
@@ -60,7 +60,7 @@
     "creator-director/references/构图与画面诊断.md"
   ],
   [
-    "审片／交付前验收／防呆红线",
+    "审片／验收／返修复盘／验证改动原因",
     "审片与验收",
     "creator-director/references/审片与验收.md"
   ],
@@ -90,7 +90,7 @@
     "creator-specialized-craft/references/封面底图.md"
   ],
   [
-    "差点图表",
+    "差点图表／样本或分母变化／缺失数据",
     "图表与数据口径",
     "creator-specialized-craft/references/图表与数据口径.md"
   ],
@@ -130,7 +130,7 @@
     "creator-director/references/新镜头完整制作流程.md"
   ],
   [
-    "差点动画／只改已有曲线、节奏或关键帧",
+    "曲线、关键帧／动作卡顿／时间戳异常",
     "动画时间轴与关键帧",
     "creator-production-tools/references/动画时间轴与关键帧.md"
   ],
@@ -165,9 +165,27 @@
     "creator-production-tools/references/跨工具交接.md"
   ],
   [
-    "剪辑／对口播／字幕与成片交接",
+    "剪辑／对口播／字幕样式与成片交接／已有代理或调色",
     "剪辑口播与成片交接",
     "creator-production-tools/references/剪辑口播与成片交接.md"
+  ],
+  [
+    "PR 同名序列／核对写入目标",
+    "PR 工程与序列定位",
+    "creator-production-tools/references/剪辑口播与成片交接.md",
+    "PR 工程与序列定位"
+  ],
+  [
+    "透明动效避字幕／竖屏文字区辉光或拖尾",
+    "透明动效与字幕避让（所有画幅）",
+    "creator-production-tools/references/剪辑口播与成片交接.md",
+    "透明动效与字幕避让（所有画幅）"
+  ],
+  [
+    "无声／轨道静音／限幅重复",
+    "静音、响度与声道排查",
+    "creator-production-tools/references/剪辑口播与成片交接.md",
+    "静音、响度与声道排查"
   ],
   [
     "录制／正式导出规格／导出后快检／透明 MOV 断层",

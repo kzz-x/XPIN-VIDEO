@@ -190,3 +190,20 @@ test("受支持的链接语法和明确拒绝的边界", () => {
   assert.deepEqual(markdownLinks('---\n[真实链接](./a.md)\n').map(link => link.url), ["./a.md"]);
   assert.deepEqual(markdownLinks('[manual\\]]\n\n[manual\\]]: ./missing-review-file.md\n').map(link => link.url), ["./missing-review-file.md"]);
 });
+
+test("中文细分入口直达真实章节，失效或歧义必须拒绝", t => {
+  const root = fixture(t);
+  const table = "scripts/中文调用表.json";
+  const rows = JSON.parse(fs.readFileSync(path.join(root,table),"utf8"));
+  const target = rows.find(r=>r[3]==="PR 工程与序列定位");
+  assert.ok(target);
+  for(const file of ["AGENTS.md","README.md","skills/chadian-video/SKILL.md"]){
+    assert.match(fs.readFileSync(path.join(root,file),"utf8"),/\.md#pr-工程与序列定位\)/);
+  }
+  const dest=".agents/skills/"+target[2];
+  const original=fs.readFileSync(path.join(root,dest),"utf8");
+  write(root,dest,original.replace("## "+target[3],"## 旧标题"));
+  assert.match(failedWithoutWrites(root).stderr,/Missing or ambiguous route heading/);
+  write(root,dest,original+"\n## "+target[3]+"\n");
+  assert.match(failedWithoutWrites(root).stderr,/Missing or ambiguous route heading/);
+});
